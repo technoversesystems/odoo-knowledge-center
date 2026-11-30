@@ -1,0 +1,79 @@
+<odoo>
+    <record id="kc_article_view_form_gaps2" model="ir.ui.view">
+        <field name="name">kc.article.form.gaps2</field>
+        <field name="model">kc.article</field>
+        <field name="inherit_id" ref="kc_article_view_form"/>
+        <field name="arch" type="xml">
+            <field name="body" position="attributes">
+                <attribute name="options">{'codeview': true}</attribute>
+            </field>
+            <header position="inside">
+                <field name="is_selected" invisible="1"/>
+                <button name="action_select" type="object" string="Add to selection" icon="fa-shopping-basket" invisible="is_selected"/>
+                <button name="action_unselect" type="object" string="Remove from selection" icon="fa-times" invisible="not is_selected"/>
+            </header>
+        </field>
+    </record>
+    <record id="kc_article_view_search_gaps2" model="ir.ui.view">
+        <field name="name">kc.article.search.gaps2</field>
+        <field name="model">kc.article</field>
+        <field name="inherit_id" ref="kc_article_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="mine" position="after">
+                <filter name="selected" string="My Selection" domain="[('is_selected', '=', True)]"/>
+            </filter>
+        </field>
+    </record>
+    <record id="kc_action_select" model="ir.actions.server">
+        <field name="name">Add to my selection</field>
+        <field name="model_id" ref="model_kc_article"/>
+        <field name="binding_model_id" ref="model_kc_article"/>
+        <field name="state">code</field>
+        <field name="code">records.action_select()</field>
+    </record>
+    <record id="kc_action_unselect" model="ir.actions.server">
+        <field name="name">Remove from my selection</field>
+        <field name="model_id" ref="model_kc_article"/>
+        <field name="binding_model_id" ref="model_kc_article"/>
+        <field name="state">code</field>
+        <field name="code">records.action_unselect()</field>
+    </record>
+    <record id="kc_action_clear_selection" model="ir.actions.server">
+        <field name="name">Clear my selection</field>
+        <field name="model_id" ref="model_kc_article"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_clear_selection()</field>
+    </record>
+    <record id="kc_selection_action" model="ir.actions.act_window">
+        <field name="name">My Selection</field>
+        <field name="res_model">kc.article</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('is_selected', '=', True)]</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Your selection is empty</p>
+            <p>Use "Add to selection" on articles from any search. They stay here until you remove them, ready for bulk update, print or export.</p></field>
+    </record>
+    <menuitem id="menu_kc_selection" name="My Selection" parent="menu_kc_root" action="kc_selection_action" sequence="16"/>
+    <menuitem id="menu_kc_selection_clear" name="Clear My Selection" parent="menu_kc_config" action="kc_action_clear_selection" sequence="99"/>
+
+    <record id="kc_tag_view_form_print" model="ir.ui.view">
+        <field name="name">kc.tag.form.print</field>
+        <field name="model">kc.tag</field>
+        <field name="inherit_id" ref="kc_tag_view_form_gaps"/>
+        <field name="arch" type="xml">
+            <sheet position="before">
+                <header><button name="action_print_articles" type="object" string="Print articles" icon="fa-print"/></header>
+            </sheet>
+        </field>
+    </record>
+
+    <record id="kc_activity_view_form" model="ir.ui.view">
+        <field name="name">mail.activity.form.kc</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="mail.mail_activity_view_form_popup"/>
+        <field name="arch" type="xml">
+            <field name="note" position="before">
+                <field name="kc_article_ids" widget="many2many_tags" placeholder="Link knowledge articles..." groups="knowledge_center_pro.group_kc_reader"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,92 @@
+<odoo>
+    <template id="kc_portal_layout" name="Knowledge Base Layout">
+        <t t-call="portal.frontend_layout">
+            <t t-set="title">Knowledge Base</t>
+            <div class="container py-4 o_kc_portal">
+                <t t-out="0"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="kc_portal_index" name="Knowledge Base">
+        <t t-call="knowledge_center_pro.kc_portal_layout">
+            <div class="row">
+                <div class="col-lg-3 mb-3">
+                    <h5>Sections</h5>
+                    <div class="list-group">
+                        <a href="/knowledge" t-attf-class="list-group-item list-group-item-action #{'active' if not section else ''}">All articles</a>
+                        <t t-foreach="sections" t-as="s">
+                            <a t-attf-href="/knowledge/section/#{s.id}" t-attf-class="list-group-item list-group-item-action #{'active' if section and section.id == s.id else ''}" t-esc="s.complete_name"/>
+                        </t>
+                    </div>
+                </div>
+                <div class="col-lg-9">
+                    <form action="" method="get" class="mb-4">
+                        <div class="input-group">
+                            <input type="search" name="search" class="form-control form-control-lg" placeholder="Search the knowledge base..." t-att-value="search"/>
+                            <button class="btn btn-primary" type="submit"><i class="fa fa-search"/></button>
+                        </div>
+                    </form>
+                    <h2 t-esc="section.complete_name if section else 'Knowledge Base'"/>
+                    <p t-if="not articles" class="text-muted">No articles found.</p>
+                    <div class="row g-3">
+                        <div class="col-md-6" t-foreach="articles" t-as="a">
+                            <a t-attf-href="/knowledge/#{a.id}" class="card h-100 text-decoration-none text-reset shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title" t-esc="a.name"/>
+                                    <div class="small text-muted mb-1" t-if="a.section_id" t-esc="a.section_id.complete_name"/>
+                                    <p class="card-text small" t-esc="a.summary"/>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="kc_portal_article" name="Knowledge Article">
+        <t t-call="knowledge_center_pro.kc_portal_layout">
+            <nav class="mb-3 small"><a href="/knowledge">Knowledge Base</a>
+                <t t-if="article.section_id"> / <a t-attf-href="/knowledge/section/#{article.section_id.id}" t-esc="article.section_id.complete_name"/></t>
+            </nav>
+            <h1 t-esc="article.name"/>
+            <p class="text-muted small">
+                <t t-esc="', '.join(article.tag_ids.mapped('name'))"/>
+                <t t-if="article.tag_ids"> · </t>Updated <span t-field="article.write_date" t-options="{'widget': 'date'}"/>
+            </p>
+            <div class="o_kc_body" t-field="article.body"/>
+        </t>
+    </template>
+
+    <template id="kc_portal_my_home" name="Knowledge Base in My Account" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[@id='portal_common_category']" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/knowledge_center_pro/static/description/icon.png'"/>
+                <t t-set="title">Knowledge Base</t>
+                <t t-set="text">Guides, answers and documentation</t>
+                <t t-set="url" t-value="'/knowledge'"/>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </xpath>
+    </template>
+
+    <record id="kc_article_view_form_portal" model="ir.ui.view">
+        <field name="name">kc.article.form.portal</field>
+        <field name="model">kc.article</field>
+        <field name="inherit_id" ref="kc_article_view_form"/>
+        <field name="arch" type="xml">
+            <field name="type_id" position="before">
+                <field name="visibility" groups="knowledge_center_pro.group_kc_editor"/>
+            </field>
+            <field name="company_id" position="after">
+                <label for="share_url" groups="knowledge_center_pro.group_kc_editor"/>
+                <div class="o_row" groups="knowledge_center_pro.group_kc_editor">
+                    <field name="share_url" widget="CopyClipboardChar" invisible="not share_url"/>
+                    <button name="action_create_share_link" type="object" string="Create link" class="btn-link p-0" invisible="share_url"/>
+                    <button name="action_reset_share_link" type="object" string="Revoke" class="btn-link p-0" invisible="not share_url"/>
+                </div>
+            </field>
+        </field>
+    </record>
+</odoo>

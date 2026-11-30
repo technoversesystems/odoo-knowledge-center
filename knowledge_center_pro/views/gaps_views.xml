@@ -1,0 +1,79 @@
+<odoo>
+    <record id="kc_tag_view_form_gaps" model="ir.ui.view">
+        <field name="name">kc.tag.form.gaps</field>
+        <field name="model">kc.tag</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="parent_id"/>
+                        <field name="color" widget="color_picker"/>
+                        <field name="partner_ids" widget="many2many_tags"/>
+                        <field name="model_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="kc_tag_view_list_gaps" model="ir.ui.view">
+        <field name="name">kc.tag.list.gaps</field>
+        <field name="model">kc.tag</field>
+        <field name="inherit_id" ref="kc_tag_view_list"/>
+        <field name="arch" type="xml">
+            <tree position="attributes"><attribute name="editable"/></tree>
+            <field name="color" position="after">
+                <field name="partner_ids" widget="many2many_tags" optional="show"/>
+                <field name="model_ids" widget="many2many_tags" optional="show"/>
+            </field>
+        </field>
+    </record>
+    <record id="kc_article_view_form_gaps" model="ir.ui.view">
+        <field name="name">kc.article.form.gaps</field>
+        <field name="model">kc.article</field>
+        <field name="inherit_id" ref="kc_article_view_form"/>
+        <field name="arch" type="xml">
+            <field name="review_months" position="before">
+                <field name="archive_date" groups="knowledge_center_pro.group_kc_editor"/>
+            </field>
+            <field name="tag_ids" position="after">
+                <field name="contributor_ids" widget="many2many_avatar_user" invisible="contributor_count &lt; 2"/>
+                <field name="contributor_count" invisible="1"/>
+                <field name="usage_count" invisible="not usage_count"/>
+            </field>
+        </field>
+    </record>
+    <record id="kc_article_view_pivot_gaps" model="ir.ui.view">
+        <field name="name">kc.article.pivot.gaps</field>
+        <field name="model">kc.article</field>
+        <field name="inherit_id" ref="kc_article_view_pivot"/>
+        <field name="arch" type="xml">
+            <field name="dislikes_count" position="after">
+                <field name="usage_count" type="measure"/>
+            </field>
+        </field>
+    </record>
+    <record id="kc_tour_view_form_gaps" model="ir.ui.view">
+        <field name="name">kc.tour.form.gaps</field>
+        <field name="model">kc.tour</field>
+        <field name="inherit_id" ref="kc_tour_view_form"/>
+        <field name="arch" type="xml">
+            <field name="user_ids" position="after">
+                <field name="group_ids" widget="many2many_tags" groups="knowledge_center_pro.group_kc_editor"/>
+            </field>
+        </field>
+    </record>
+    <template id="kc_portal_manual_search" inherit_id="kc_portal_manual">
+            <xpath expr="//nav" position="after">
+                <form method="get" class="mb-3"><div class="input-group">
+                    <input type="search" name="search" class="form-control" placeholder="Search this manual..." t-att-value="search"/>
+                    <button class="btn btn-primary" type="submit"><i class="fa fa-search"/></button>
+                </div></form>
+                <t t-if="search">
+                    <h3>Results for "<t t-esc="search"/>"</h3>
+                    <p t-if="not hits" class="text-muted">Nothing found in this manual.</p>
+                    <ul><li t-foreach="hits" t-as="c"><a t-attf-href="#kc-ch-#{c[1].id}"><t t-esc="c[0]"/> <t t-esc="c[1].title"/></a></li></ul>
+                </t>
+            </xpath>
+    </template>
+</odoo>
