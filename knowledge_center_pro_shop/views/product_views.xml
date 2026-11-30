@@ -1,0 +1,33 @@
+<odoo>
+    <record id="product_template_form_kc" model="ir.ui.view">
+        <field name="name">product.template.form.kc</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="FAQ" name="kc_faq">
+                    <field name="kc_article_ids" widget="many2many_tags" placeholder="Pick knowledge articles to show on the product page"/>
+                </page>
+            </notebook>
+        </field>
+    </record>
+    <template id="product_faq" inherit_id="website_sale.product" name="Product FAQ">
+        <xpath expr="//div[@id='product_full_description']" position="after">
+            <t t-set="kc_faq" t-value="product._kc_shop_articles()"/>
+            <section t-if="kc_faq" class="container my-4 o_kc_product_faq">
+                <h3>FAQ &amp; documentation</h3>
+                <div class="accordion" id="kcFaq">
+                    <div class="accordion-item" t-foreach="kc_faq" t-as="a">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" t-attf-data-bs-target="#kc-faq-#{a.id}" t-esc="a.name"/>
+                        </h2>
+                        <div t-attf-id="kc-faq-#{a.id}" class="accordion-collapse collapse" data-bs-parent="#kcFaq">
+                            <div class="accordion-body"><div t-field="a.body"/>
+                                <a t-attf-href="/knowledge/#{a.id}" class="small">Open article</a></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </xpath>
+    </template>
+</odoo>

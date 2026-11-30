@@ -1,0 +1,23 @@
+<odoo>
+    <record id="kc_article_view_form_anywhere" model="ir.ui.view">
+        <field name="name">kc.article.form.anywhere</field>
+        <field name="model">kc.article</field>
+        <field name="inherit_id" ref="kc_article_view_form"/>
+        <field name="arch" type="xml">
+            <field name="tag_ids" position="after">
+                <field name="model_ids" widget="many2many_tags" placeholder="e.g. Sales Order, Ticket" groups="knowledge_center_pro.group_kc_editor" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+    <record id="kc_compose_view_form" model="ir.ui.view">
+        <field name="name">mail.compose.message.form.kc</field>
+        <field name="model">mail.compose.message</field>
+        <field name="inherit_id" ref="mail.email_compose_message_wizard_form"/>
+        <field name="arch" type="xml">
+            <field name="subject" position="after">
+                <field name="kc_article_ids" widget="many2many_tags" string="Knowledge" placeholder="Insert an article..." groups="knowledge_center_pro.group_kc_reader"/>
+                <field name="kc_attach_pdf" string="Attach as PDF" invisible="not kc_article_ids" groups="knowledge_center_pro.group_kc_reader"/>
+            </field>
+        </field>
+    </record>
+</odoo>
