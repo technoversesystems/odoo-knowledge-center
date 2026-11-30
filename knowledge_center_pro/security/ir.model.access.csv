@@ -1,0 +1,30 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kc_article_reader,kc.article reader,model_kc_article,group_kc_reader,1,1,1,0
+access_kc_article_editor,kc.article editor,model_kc_article,group_kc_editor,1,1,1,0
+access_kc_article_manager,kc.article manager,model_kc_article,group_kc_manager,1,1,1,1
+access_kc_section_reader,kc.section reader,model_kc_section,group_kc_reader,1,0,0,0
+access_kc_section_manager,kc.section manager,model_kc_section,group_kc_manager,1,1,1,1
+access_kc_tag_reader,kc.tag reader,model_kc_tag,group_kc_reader,1,0,0,0
+access_kc_tag_editor,kc.tag editor,model_kc_tag,group_kc_editor,1,1,1,0
+access_kc_tag_manager,kc.tag manager,model_kc_tag,group_kc_manager,1,1,1,1
+access_kc_type_reader,kc.type reader,model_kc_type,group_kc_reader,1,0,0,0
+access_kc_type_manager,kc.type manager,model_kc_type,group_kc_manager,1,1,1,1
+access_kc_revision_reader,kc.article.revision reader,model_kc_article_revision,group_kc_reader,1,0,0,0
+access_kc_revision_manager,kc.article.revision manager,model_kc_article_revision,group_kc_manager,1,1,1,1
+access_kc_article_bulk,kc.article.bulk,model_kc_article_bulk,group_kc_reader,1,1,1,1
+access_kc_ir_model_editor,ir.model kc editor,base.model_ir_model,group_kc_editor,1,0,0,0
+access_kc_manual_reader,kc.manual reader,model_kc_manual,group_kc_reader,1,0,0,0
+access_kc_manual_editor,kc.manual editor,model_kc_manual,group_kc_editor,1,1,1,1
+access_kc_manual_line_reader,kc.manual.line reader,model_kc_manual_line,group_kc_reader,1,0,0,0
+access_kc_manual_line_editor,kc.manual.line editor,model_kc_manual_line,group_kc_editor,1,1,1,1
+access_kc_read_user,kc.article.read user,model_kc_article_read,group_kc_reader,1,0,0,0
+access_kc_read_manager,kc.article.read manager,model_kc_article_read,group_kc_manager,1,1,1,1
+access_kc_tour_reader,kc.tour reader,model_kc_tour,group_kc_reader,1,0,0,0
+access_kc_tour_editor,kc.tour editor,model_kc_tour,group_kc_editor,1,1,1,1
+access_kc_tour_step_reader,kc.tour.step reader,model_kc_tour_step,group_kc_reader,1,0,0,0
+access_kc_tour_step_editor,kc.tour.step editor,model_kc_tour_step,group_kc_editor,1,1,1,1
+access_kc_tour_attendee,kc.tour.attendee,model_kc_tour_attendee,group_kc_reader,1,1,1,1
+access_kc_ask,kc.ask,model_kc_ask,group_kc_reader,1,1,1,1
+access_kc_block_reader,kc.block reader,model_kc_block,group_kc_reader,1,0,0,0
+access_kc_block_editor,kc.block editor,model_kc_block,group_kc_editor,1,1,1,1
+access_kc_block_insert,kc.block.insert,model_kc_block_insert,group_kc_editor,1,1,1,1

@@ -1,0 +1,135 @@
+<odoo>
+    <record id="kc_manual_view_list" model="ir.ui.view">
+        <field name="name">kc.manual.list</field>
+        <field name="model">kc.manual</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="visibility"/>
+                <field name="article_count"/>
+            </tree>
+        </field>
+    </record>
+    <record id="kc_manual_view_form" model="ir.ui.view">
+        <field name="name">kc.manual.form</field>
+        <field name="model">kc.manual</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_print" type="object" string="Print PDF" class="btn-primary"/>
+                    <button name="action_add_tagged" type="object" string="Add tagged articles" groups="knowledge_center_pro.group_kc_editor" attrs="{'invisible': [('tag_ids', '=', False)]}"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '!=', False)]}"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Employee Handbook"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="visibility"/>
+                            <field name="group_ids" widget="many2many_tags" attrs="{'invisible': [('visibility', '!=', 'internal')]}"/>
+                        </group>
+                        <group>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="What is this manual about?"/>
+                    <notebook>
+                        <page string="Table of contents">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <control>
+                                        <create name="add_line" string="Add an article"/>
+                                        <create name="add_section" string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                    </control>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="article_id" attrs="{'invisible': [('display_type', '!=', False)], 'required': [('display_type', '=', False)]}"/>
+                                    <field name="name" placeholder="Custom title (optional)" attrs="{'required': [('display_type', '!=', False)]}"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+    <record id="kc_manual_action" model="ir.actions.act_window">
+        <field name="name">Manuals</field>
+        <field name="res_model">kc.manual</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Build your first manual</p>
+            <p>Combine articles into handbooks and guides with a table of contents. One article can be reused in many manuals.</p></field>
+    </record>
+    <menuitem id="menu_kc_manuals" name="Manuals" parent="menu_kc_root" action="kc_manual_action" sequence="25"/>
+
+    <record id="kc_article_view_form_manual" model="ir.ui.view">
+        <field name="name">kc.article.form.manual</field>
+        <field name="model">kc.article</field>
+        <field name="inherit_id" ref="kc_article_view_form"/>
+        <field name="arch" type="xml">
+            <field name="tag_ids" position="after">
+                <field name="manual_count" string="In manuals" attrs="{'invisible': [('manual_count', '=', False)]}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="kc_manual_report" model="ir.actions.report">
+        <field name="name">Manual</field>
+        <field name="model">kc.manual</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">knowledge_center_pro.report_kc_manual</field>
+        <field name="print_report_name">object.name</field>
+        <field name="binding_model_id" ref="model_kc_manual"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="kc_manual_body">
+        <h1 t-esc="m.name"/>
+        <p t-if="m.description" class="text-muted" t-esc="m.description"/>
+        <h3>Contents</h3>
+        <ul class="list-unstyled">
+            <li t-foreach="m._kc_chapters()" t-as="c" t-att-style="'' if c[1].display_type else 'padding-left: 1.5em;'">
+                <a t-attf-href="#kc-ch-#{c[1].id}"><b t-if="c[1].display_type"><t t-esc="c[0]"/>. <t t-esc="c[1].title"/></b>
+                    <t t-else=""><t t-esc="c[0]"/> <t t-esc="c[1].title"/></t></a>
+            </li>
+        </ul>
+        <t t-foreach="m._kc_chapters()" t-as="c">
+            <div t-att-id="'kc-ch-%s' % c[1].id" t-att-style="'page-break-before: always;' if pdf else ''">
+                <h2 t-if="c[1].display_type"><t t-esc="c[0]"/>. <t t-esc="c[1].title"/></h2>
+                <t t-else="">
+                    <h3><t t-esc="c[0]"/> <t t-esc="c[1].title"/></h3>
+                    <div t-field="c[1].article_id.sudo().body"/>
+                </t>
+            </div>
+        </t>
+    </template>
+    <template id="report_kc_manual">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="m">
+                <t t-call="web.external_layout">
+                    <div class="page"><t t-set="pdf" t-value="True"/><t t-call="knowledge_center_pro.kc_manual_body"/></div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="kc_portal_manual" name="Knowledge Manual">
+        <t t-call="knowledge_center_pro.kc_portal_layout">
+            <nav class="mb-3 small"><a href="/knowledge">Knowledge Base</a> / Manuals</nav>
+            <t t-set="pdf" t-value="False"/>
+            <t t-call="knowledge_center_pro.kc_manual_body"/>
+        </t>
+    </template>
+    <template id="kc_portal_index_manuals" inherit_id="kc_portal_index">
+        <xpath expr="//div[hasclass('list-group')]" position="after">
+            <t t-if="manuals">
+                <h5 class="mt-4">Manuals</h5>
+                <div class="list-group">
+                    <a t-foreach="manuals" t-as="mn" t-attf-href="/knowledge/manual/#{mn.id}" class="list-group-item list-group-item-action"><i class="fa fa-book me-1"/><t t-esc="mn.name"/></a>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>
