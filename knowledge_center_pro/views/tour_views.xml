@@ -1,0 +1,86 @@
+<odoo>
+    <record id="kc_tour_view_list" model="ir.ui.view">
+        <field name="name">kc.tour.list</field>
+        <field name="model">kc.tour</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="step_count" string="Steps"/>
+                <field name="my_progress" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+    <record id="kc_tour_view_form" model="ir.ui.view">
+        <field name="name">kc.tour.form</field>
+        <field name="model">kc.tour</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_continue" type="object" string="Start / Continue" class="btn-primary" invisible="not step_count"/>
+                    <button name="action_assign" type="object" string="Remind assigned people" invisible="not user_ids" groups="knowledge_center_pro.group_kc_editor"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. New employee onboarding"/></h1></div>
+                    <group>
+                        <group><field name="my_progress" widget="progressbar"/><field name="step_count" invisible="1"/></group>
+                        <group><field name="user_ids" widget="many2many_tags" groups="knowledge_center_pro.group_kc_editor"/>
+                            <field name="company_id" groups="base.group_multi_company"/></group>
+                    </group>
+                    <field name="description" placeholder="What will people learn?"/>
+                    <notebook>
+                        <page string="Steps">
+                            <field name="step_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="article_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Progress" groups="knowledge_center_pro.group_kc_editor">
+                            <field name="attendee_ids" readonly="1">
+                                <list><field name="user_id"/><field name="progress" widget="progressbar"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="kc_tour_action" model="ir.actions.act_window">
+        <field name="name">Learning Tours</field>
+        <field name="res_model">kc.tour</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create a learning tour</p>
+            <p>Line up articles people must read, assign the tour and follow their progress.</p></field>
+    </record>
+    <menuitem id="menu_kc_tours" name="Learning Tours" parent="menu_kc_root" action="kc_tour_action" sequence="27"/>
+
+    <record id="kc_article_read_view_list" model="ir.ui.view">
+        <field name="name">kc.article.read.list</field>
+        <field name="model">kc.article.read</field>
+        <field name="arch" type="xml">
+            <list create="0"><field name="user_id"/><field name="article_id"/><field name="date"/></list>
+        </field>
+    </record>
+
+    <record id="kc_article_view_form_tour" model="ir.ui.view">
+        <field name="name">kc.article.form.tour</field>
+        <field name="model">kc.article</field>
+        <field name="inherit_id" ref="kc_article_view_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_confirm_read" type="object" string="I have read this" class="btn-success" icon="fa-check" invisible="is_read or state != 'published'"/>
+            </header>
+            <div name="button_box" position="inside">
+                <button name="action_view_reads" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="knowledge_center_pro.group_kc_editor">
+                    <field name="read_count" widget="statinfo" string="Confirmed"/>
+                </button>
+            </div>
+            <field name="tag_ids" position="after">
+                <field name="is_read" invisible="1"/>
+            </field>
+        </field>
+    </record>
+</odoo>
