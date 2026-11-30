@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="knowledge_center_pro.Systray">
+        <Dropdown onOpened.bind="onOpened" position="'bottom-end'" menuClass="'o_kc_systray p-2'">
+            <button class="o-dropdown--narrow" title="Knowledge"><i class="fa fa-lg fa-book"/></button>
+            <t t-set-slot="content">
+                <div style="width: 360px">
+                    <input class="form-control mb-2" placeholder="Search knowledge..." t-on-input="onInput" t-att-value="state.query"/>
+                    <t t-if="state.related.length">
+                        <div class="text-muted small fw-bold px-1">For this screen</div>
+                        <t t-foreach="state.related" t-as="a" t-key="'r' + a.id">
+                            <a href="#" class="dropdown-item text-wrap" t-on-click.prevent="() => this.open(a.id)"><i class="fa fa-star-o me-1"/><t t-out="a.name"/></a>
+                        </t>
+                        <div class="dropdown-divider"/>
+                    </t>
+                    <t t-foreach="state.items" t-as="a" t-key="a.id">
+                        <a href="#" class="dropdown-item text-wrap" t-on-click.prevent="() => this.open(a.id)">
+                            <div class="fw-bold"><t t-out="a.name"/></div>
+                            <div class="small text-muted" t-if="a.section"><t t-out="a.section"/></div>
+                        </a>
+                    </t>
+                    <div t-if="!state.items.length" class="text-muted small p-2">No articles found.</div>
+                </div>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

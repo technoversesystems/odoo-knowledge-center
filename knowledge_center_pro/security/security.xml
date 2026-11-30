@@ -1,0 +1,27 @@
+<odoo>
+    <record id="module_category_kc" model="ir.module.category">
+        <field name="name">Knowledge Center</field>
+    </record>
+    <record id="privilege_kc" model="res.groups.privilege">
+        <field name="name">Knowledge Center</field>
+        <field name="category_id" ref="module_category_kc"/>
+    </record>
+    <record id="group_kc_reader" model="res.groups">
+        <field name="name">Reader</field>
+        <field name="privilege_id" ref="privilege_kc"/>
+    </record>
+    <record id="group_kc_editor" model="res.groups">
+        <field name="name">Editor</field>
+        <field name="privilege_id" ref="privilege_kc"/>
+        <field name="implied_ids" eval="[(4, ref('group_kc_reader'))]"/>
+    </record>
+    <record id="group_kc_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="privilege_kc"/>
+        <field name="implied_ids" eval="[(4, ref('group_kc_editor'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+    <record id="base.group_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_kc_reader'))]"/>
+    </record>
+</odoo>

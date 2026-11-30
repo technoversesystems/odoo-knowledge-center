@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="knowledge_center_pro.Blocks">
+        <div class="o_kc_blocks mb-2 w-100" t-if="state.blocks.length and !props.readonly">
+            <button type="button" class="btn btn-sm btn-light border" t-on-click="() => this.state.open = !this.state.open">
+                <i class="fa fa-th-large me-1"/>Building blocks <i t-attf-class="fa fa-caret-#{state.open ? 'up' : 'down'} ms-1"/>
+            </button>
+            <div t-if="state.open" class="d-flex flex-wrap gap-2 mt-2 p-2 border rounded bg-light">
+                <div class="w-100 small text-muted">Drag a block into the text, or click it to insert at the cursor.</div>
+                <t t-foreach="state.blocks" t-as="b" t-key="b.id">
+                    <div class="o_kc_block btn btn-sm btn-outline-secondary" draggable="true" t-att-title="b.name" t-att-data-kc-id="b.id"
+                         t-on-dragstart="(ev) => this.onDragStart(ev, b)" t-on-mousedown="() => this.saveSelection()" t-on-click="() => this.insert(b)">
+                        <i t-attf-class="fa #{b.icon or 'fa-square-o'} me-1"/><t t-out="b.name"/>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

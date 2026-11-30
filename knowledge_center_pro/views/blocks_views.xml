@@ -1,0 +1,70 @@
+<odoo>
+    <record id="kc_block_view_list" model="ir.ui.view">
+        <field name="name">kc.block.list</field>
+        <field name="model">kc.block</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="icon"/>
+            </list>
+        </field>
+    </record>
+    <record id="kc_block_view_form" model="ir.ui.view">
+        <field name="name">kc.block.form</field>
+        <field name="model">kc.block</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group><field name="name"/><field name="category"/></group>
+                        <group><field name="icon" placeholder="fa-columns"/><field name="active" invisible="1"/></group>
+                    </group>
+                    <field name="html" options="{'codeview': true}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="kc_block_action" model="ir.actions.act_window">
+        <field name="name">Building Blocks</field>
+        <field name="res_model">kc.block</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create a building block</p>
+            <p>Blocks are ready-made pieces (columns, callouts, steps, tables...) that editors drag into articles.</p></field>
+    </record>
+    <menuitem id="menu_kc_blocks" name="Building Blocks" parent="menu_kc_config" action="kc_block_action" sequence="40"/>
+
+    <record id="kc_block_insert_view_form" model="ir.ui.view">
+        <field name="name">kc.block.insert.form</field>
+        <field name="model">kc.block.insert</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="article_id" invisible="1"/>
+                    <field name="block_id" options="{'no_create': True}"/>
+                    <field name="position" widget="radio" options="{'horizontal': true}"/>
+                </group>
+                <field name="preview" readonly="1" invisible="not block_id"/>
+                <footer>
+                    <button name="action_insert" type="object" string="Insert" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="kc_article_view_form_blocks" model="ir.ui.view">
+        <field name="name">kc.article.form.blocks</field>
+        <field name="model">kc.article</field>
+        <field name="inherit_id" ref="kc_article_view_form"/>
+        <field name="arch" type="xml">
+            <field name="body" position="before">
+                <widget name="kc_blocks" groups="knowledge_center_pro.group_kc_editor"/>
+            </field>
+            <header position="inside">
+                <button name="action_insert_block" type="object" string="Insert block" icon="fa-th-large" groups="knowledge_center_pro.group_kc_editor"/>
+            </header>
+        </field>
+    </record>
+</odoo>

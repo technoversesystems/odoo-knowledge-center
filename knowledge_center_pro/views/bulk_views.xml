@@ -1,0 +1,81 @@
+<odoo>
+    <record id="kc_article_bulk_view_form" model="ir.ui.view">
+        <field name="name">kc.article.bulk.form</field>
+        <field name="model">kc.article.bulk</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group string="Organize">
+                        <field name="section_id"/>
+                        <field name="type_id"/>
+                        <field name="add_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        <field name="remove_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    </group>
+                    <group string="Status">
+                        <field name="publish" widget="radio" groups="knowledge_center_pro.group_kc_editor"/>
+                        <field name="follow" widget="radio"/>
+                        <field name="favorite" widget="radio"/>
+                        <field name="archive"/>
+                    </group>
+                </group>
+                <field name="article_ids" invisible="1"/>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="kc_article_bulk_action" model="ir.actions.act_window">
+        <field name="name">Update Articles</field>
+        <field name="res_model">kc.article.bulk</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_kc_article"/>
+        <field name="binding_view_types">list,kanban</field>
+    </record>
+
+    <record id="kc_article_report" model="ir.actions.report">
+        <field name="name">Articles (PDF)</field>
+        <field name="model">kc.article</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">knowledge_center_pro.report_kc_article</field>
+        <field name="print_report_name">'%s' % (object.name if len(objects) == 1 else 'Knowledge Articles')</field>
+        <field name="binding_model_id" ref="model_kc_article"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_kc_article">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <t t-if="len(docs) &gt; 1">
+                        <h2>Contents</h2>
+                        <ol><li t-foreach="docs" t-as="a"><span t-field="a.name"/> <small class="text-muted" t-if="a.section_id">(<span t-field="a.section_id"/>)</small></li></ol>
+                    </t>
+                    <t t-foreach="docs" t-as="a">
+                        <div t-att-style="'page-break-before: always;' if len(docs) &gt; 1 else ''">
+                            <h1 t-field="a.name"/>
+                            <p class="text-muted small">
+                                <span t-if="a.section_id" t-field="a.section_id"/>
+                                <span t-if="a.tag_ids"> · <t t-out="', '.join(a.tag_ids.mapped('name'))"/></span>
+                                · <span t-field="a.author_id"/> · <span t-field="a.write_date" t-options="{'widget': 'date'}"/>
+                            </p>
+                            <div t-field="a.body"/>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="kc_section_view_list_print" model="ir.ui.view">
+        <field name="name">kc.section.list.print</field>
+        <field name="model">kc.section</field>
+        <field name="inherit_id" ref="kc_section_view_list"/>
+        <field name="arch" type="xml">
+            <button name="action_view_articles" position="after">
+                <button name="action_print_articles" type="object" icon="fa-print" title="Print all articles"/>
+            </button>
+        </field>
+    </record>
+</odoo>

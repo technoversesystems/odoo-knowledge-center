@@ -1,0 +1,60 @@
+<odoo>
+    <data noupdate="1">
+        <record id="block_heading" model="kc.block">
+            <field name="name">Heading + text</field><field name="sequence">1</field><field name="category">text</field><field name="icon">fa-header</field>
+            <field name="html"><![CDATA[<h2>Section title</h2><p>Write a short introduction for this section.</p>]]></field>
+        </record>
+        <record id="block_two_columns" model="kc.block">
+            <field name="name">Two columns</field><field name="sequence">2</field><field name="category">layout</field><field name="icon">fa-columns</field>
+            <field name="html"><![CDATA[<div class="row"><div class="col-6"><h4>Left</h4><p>Text for the left column.</p></div><div class="col-6"><h4>Right</h4><p>Text for the right column.</p></div></div><p><br></p>]]></field>
+        </record>
+        <record id="block_three_columns" model="kc.block">
+            <field name="name">Three columns</field><field name="sequence">3</field><field name="category">layout</field><field name="icon">fa-th</field>
+            <field name="html"><![CDATA[<div class="row"><div class="col-4"><h4>One</h4><p>Text.</p></div><div class="col-4"><h4>Two</h4><p>Text.</p></div><div class="col-4"><h4>Three</h4><p>Text.</p></div></div><p><br></p>]]></field>
+        </record>
+        <record id="block_info" model="kc.block">
+            <field name="name">Info box</field><field name="sequence">4</field><field name="category">callout</field><field name="icon">fa-info-circle</field>
+            <field name="html"><![CDATA[<div class="alert alert-info" role="status"><b>Note:</b> useful information for the reader.</div><p><br></p>]]></field>
+        </record>
+        <record id="block_warning" model="kc.block">
+            <field name="name">Warning box</field><field name="sequence">5</field><field name="category">callout</field><field name="icon">fa-exclamation-triangle</field>
+            <field name="html"><![CDATA[<div class="alert alert-warning" role="alert"><b>Important:</b> what the reader must not forget.</div><p><br></p>]]></field>
+        </record>
+        <record id="block_tip" model="kc.block">
+            <field name="name">Tip box</field><field name="sequence">6</field><field name="category">callout</field><field name="icon">fa-lightbulb-o</field>
+            <field name="html"><![CDATA[<div class="alert alert-success" role="status"><b>Tip:</b> a faster way to do it.</div><p><br></p>]]></field>
+        </record>
+        <record id="block_steps" model="kc.block">
+            <field name="name">Numbered steps</field><field name="sequence">7</field><field name="category">list</field><field name="icon">fa-list-ol</field>
+            <field name="html"><![CDATA[<h3>Steps</h3><ol><li>First step.</li><li>Second step.</li><li>Third step.</li></ol>]]></field>
+        </record>
+        <record id="block_checklist" model="kc.block">
+            <field name="name">Checklist</field><field name="sequence">8</field><field name="category">list</field><field name="icon">fa-check-square-o</field>
+            <field name="html"><![CDATA[<ul class="o_checklist"><li>First item</li><li>Second item</li><li>Third item</li></ul>]]></field>
+        </record>
+        <record id="block_faq" model="kc.block">
+            <field name="name">FAQ</field><field name="sequence">9</field><field name="category">list</field><field name="icon">fa-question-circle</field>
+            <field name="html"><![CDATA[<h3>Frequently asked questions</h3><p><b>Question one?</b><br>Answer one.</p><p><b>Question two?</b><br>Answer two.</p>]]></field>
+        </record>
+        <record id="block_table" model="kc.block">
+            <field name="name">Table</field><field name="sequence">10</field><field name="category">layout</field><field name="icon">fa-table</field>
+            <field name="html"><![CDATA[<table class="table table-bordered"><thead><tr><th>Item</th><th>Details</th><th>Owner</th></tr></thead><tbody><tr><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td></tr></tbody></table><p><br></p>]]></field>
+        </record>
+        <record id="block_image_text" model="kc.block">
+            <field name="name">Image + text</field><field name="sequence">11</field><field name="category">media</field><field name="icon">fa-picture-o</field>
+            <field name="html"><![CDATA[<div class="row align-items-center"><div class="col-5"><img src="/web/static/img/placeholder.png" class="img-fluid rounded" alt="Image"/></div><div class="col-7"><h4>Title</h4><p>Describe what the image shows.</p></div></div><p><br></p>]]></field>
+        </record>
+        <record id="block_quote" model="kc.block">
+            <field name="name">Quote</field><field name="sequence">12</field><field name="category">text</field><field name="icon">fa-quote-left</field>
+            <field name="html"><![CDATA[<blockquote class="blockquote border-start border-4 ps-3"><p>A quote or key message.</p></blockquote><p><br></p>]]></field>
+        </record>
+        <record id="block_code" model="kc.block">
+            <field name="name">Code</field><field name="sequence">13</field><field name="category">text</field><field name="icon">fa-code</field>
+            <field name="html"><![CDATA[<pre>code here</pre><p><br></p>]]></field>
+        </record>
+        <record id="block_divider" model="kc.block">
+            <field name="name">Divider</field><field name="sequence">14</field><field name="category">layout</field><field name="icon">fa-minus</field>
+            <field name="html"><![CDATA[<hr/><p><br></p>]]></field>
+        </record>
+    </data>
+</odoo>

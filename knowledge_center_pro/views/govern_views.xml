@@ -1,0 +1,94 @@
+<odoo>
+    <record id="kc_article_view_form_govern" model="ir.ui.view">
+        <field name="name">kc.article.form.govern</field>
+        <field name="model">kc.article</field>
+        <field name="inherit_id" ref="kc_article_view_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_mark_reviewed" type="object" string="Mark reviewed" icon="fa-calendar-check-o" invisible="not review_due" groups="knowledge_center_pro.group_kc_editor"/>
+            </header>
+            <field name="type_id" position="after">
+                <field name="review_months" groups="knowledge_center_pro.group_kc_editor"/>
+                <field name="next_review_date" invisible="not review_months" decoration-danger="review_due" groups="knowledge_center_pro.group_kc_editor"/>
+                <field name="reviewer_id" invisible="not review_months" groups="knowledge_center_pro.group_kc_editor"/>
+                <field name="review_due" invisible="1"/>
+            </field>
+            <field name="body" position="before">
+                <field name="properties" columns="2"/>
+            </field>
+        </field>
+    </record>
+    <record id="kc_article_view_search_govern" model="ir.ui.view">
+        <field name="name">kc.article.search.govern</field>
+        <field name="model">kc.article</field>
+        <field name="inherit_id" ref="kc_article_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="mine" position="after">
+                <filter name="review_due" string="Needs review" domain="[('review_due', '=', True)]"/>
+            </filter>
+        </field>
+    </record>
+    <record id="kc_section_view_list_govern" model="ir.ui.view">
+        <field name="name">kc.section.list.govern</field>
+        <field name="model">kc.section</field>
+        <field name="inherit_id" ref="kc_section_view_list"/>
+        <field name="arch" type="xml">
+            <field name="parent_id" position="after">
+                <field name="group_ids" widget="many2many_tags" string="Restrict to groups"/>
+            </field>
+        </field>
+    </record>
+    <record id="kc_type_view_form_govern" model="ir.ui.view">
+        <field name="name">kc.type.form.govern</field>
+        <field name="model">kc.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group><field name="name"/></group>
+                    <label for="properties_definition"/>
+                    <field name="properties_definition"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="kc_article_view_pivot" model="ir.ui.view">
+        <field name="name">kc.article.pivot</field>
+        <field name="model">kc.article</field>
+        <field name="arch" type="xml">
+            <pivot string="Knowledge statistics">
+                <field name="section_id" type="row"/>
+                <field name="views_count" type="measure"/>
+                <field name="likes_count" type="measure"/>
+                <field name="dislikes_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="kc_article_view_graph" model="ir.ui.view">
+        <field name="name">kc.article.graph</field>
+        <field name="model">kc.article</field>
+        <field name="arch" type="xml">
+            <graph string="Most viewed" type="bar" order="desc">
+                <field name="name"/>
+                <field name="views_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="kc_stats_action" model="ir.actions.act_window">
+        <field name="name">Statistics</field>
+        <field name="res_model">kc.article</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="domain">[('is_template', '=', False)]</field>
+        <field name="context">{'search_default_published': 1}</field>
+    </record>
+    <menuitem id="menu_kc_stats" name="Statistics" parent="menu_kc_root" action="kc_stats_action" sequence="80" groups="group_kc_editor"/>
+
+    <record id="kc_cron_review" model="ir.cron">
+        <field name="name">Knowledge: review reminders</field>
+        <field name="model_id" ref="model_kc_article"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_review()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

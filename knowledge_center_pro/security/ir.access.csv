@@ -1,0 +1,33 @@
+id,name,model_id,group_id/id,operation,domain
+access_kc_article_reader,kc.article reader,kc.article,group_kc_reader,cu,"[('author_id', '=', user.id), ('state', '=', 'draft')]"
+access_kc_article_reader_1,kc.article reader,kc.article,group_kc_reader,r,"['|', '|', ('state', '=', 'published'), ('is_template', '=', True), ('author_id', '=', user.id), '|', '|', ('section_id', '=', False), ('section_id.allowed_group_ids', '=', False), ('section_id.allowed_group_ids', 'in', user.all_group_ids.ids)]"
+access_kc_article_editor,kc.article editor,kc.article,group_kc_editor,cru,
+access_kc_article_manager,kc.article manager,kc.article,group_kc_manager,crud,
+access_kc_section_reader,kc.section reader,kc.section,group_kc_reader,r,"['|', ('allowed_group_ids', '=', False), ('allowed_group_ids', 'in', user.all_group_ids.ids)]"
+access_kc_section_manager,kc.section manager,kc.section,group_kc_manager,crud,
+access_kc_tag_reader,kc.tag reader,kc.tag,group_kc_reader,r,
+access_kc_tag_editor,kc.tag editor,kc.tag,group_kc_editor,cru,
+access_kc_tag_manager,kc.tag manager,kc.tag,group_kc_manager,crud,
+access_kc_type_reader,kc.type reader,kc.type,group_kc_reader,r,
+access_kc_type_manager,kc.type manager,kc.type,group_kc_manager,crud,
+access_kc_revision_reader,kc.article.revision reader,kc.article.revision,group_kc_reader,r,"['|', '|', ('article_id.state', '=', 'published'), ('article_id.is_template', '=', True), ('article_id.author_id', '=', user.id)]"
+access_kc_revision_manager,kc.article.revision manager,kc.article.revision,group_kc_manager,crud,
+access_kc_article_bulk,kc.article.bulk,kc.article.bulk,group_kc_reader,crud,
+access_kc_ir_model_editor,ir.model kc editor,ir.model,group_kc_editor,r,
+access_kc_manual_reader,kc.manual reader,kc.manual,group_kc_reader,r,"['|', ('group_ids', '=', False), ('group_ids', 'in', user.all_group_ids.ids)]"
+access_kc_manual_editor,kc.manual editor,kc.manual,group_kc_editor,crud,
+access_kc_manual_line_reader,kc.manual.line reader,kc.manual.line,group_kc_reader,r,
+access_kc_manual_line_editor,kc.manual.line editor,kc.manual.line,group_kc_editor,crud,
+access_kc_read_user,kc.article.read user,kc.article.read,group_kc_reader,r,"[('user_id', '=', user.id)]"
+access_kc_read_manager,kc.article.read manager,kc.article.read,group_kc_manager,crud,
+access_kc_tour_reader,kc.tour reader,kc.tour,group_kc_reader,r,
+access_kc_tour_editor,kc.tour editor,kc.tour,group_kc_editor,crud,
+access_kc_tour_step_reader,kc.tour.step reader,kc.tour.step,group_kc_reader,r,
+access_kc_tour_step_editor,kc.tour.step editor,kc.tour.step,group_kc_editor,crud,
+access_kc_tour_attendee,kc.tour.attendee,kc.tour.attendee,group_kc_reader,crud,
+access_kc_ask,kc.ask,kc.ask,group_kc_reader,crud,
+access_kc_block_reader,kc.block reader,kc.block,group_kc_reader,r,
+access_kc_block_editor,kc.block editor,kc.block,group_kc_editor,crud,
+access_kc_block_insert,kc.block.insert,kc.block.insert,group_kc_editor,crud,
+rule_kc_article_company,Knowledge: companies,kc.article,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_kc_manual_company,Manual: company,kc.manual,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

@@ -1,0 +1,70 @@
+<odoo>
+    <record id="kc_ask_view_form" model="ir.ui.view">
+        <field name="name">kc.ask.form</field>
+        <field name="model">kc.ask</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="input-group mb-3">
+                    <field name="question" class="form-control" placeholder="e.g. How do I request a refund?"/>
+                    <button name="action_ask" type="object" string="Ask" class="btn-primary" icon="fa-magic"/>
+                </div>
+                <field name="answer" nolabel="1" invisible="not answer"/>
+                <field name="article_ids" invisible="not article_ids">
+                    <list><field name="name"/><field name="section_id"/></list>
+                </field>
+                <footer><button string="Close" special="cancel" class="btn-secondary"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="kc_ask_action" model="ir.actions.act_window">
+        <field name="name">Ask the Knowledge Base</field>
+        <field name="res_model">kc.ask</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_kc_ask" name="Ask AI" parent="menu_kc_root" action="kc_ask_action" sequence="5"/>
+
+    <record id="kc_article_view_form_ai" model="ir.ui.view">
+        <field name="name">kc.article.form.ai</field>
+        <field name="model">kc.article</field>
+        <field name="inherit_id" ref="kc_article_view_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_ai_draft" type="object" string="AI Draft" icon="fa-magic" groups="knowledge_center_pro.group_kc_editor"
+                        confirm="Replace the article text with an AI draft based on the title and current notes?"/>
+                <button name="action_ai_summary" type="object" string="AI Summary" icon="fa-magic"/>
+                <button name="action_ai_tags" type="object" string="AI Tags" icon="fa-tags" groups="knowledge_center_pro.group_kc_editor"/>
+            </header>
+            <field name="body" position="before">
+                <div class="alert alert-info" role="status" invisible="not ai_abstract"><b>Summary: </b><field name="ai_abstract" readonly="1"/></div>
+            </field>
+        </field>
+    </record>
+
+    <record id="kc_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.kc</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Knowledge Center" name="knowledge_center_pro" groups="knowledge_center_pro.group_kc_manager">
+                    <block title="AI assistant">
+                        <setting string="AI provider" help="Used for Ask AI, drafts, summaries and auto-tags. Without a key, Ask AI still lists matching articles.">
+                            <field name="kc_ai_provider"/>
+                            <div class="mt-2"><field name="kc_ai_key" password="True" placeholder="API key"/></div>
+                            <div class="mt-2"><field name="kc_ai_model" placeholder="Default model"/></div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="kc_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'knowledge_center_pro'}</field>
+    </record>
+    <menuitem id="menu_kc_settings" name="Settings" parent="menu_kc_config" action="kc_settings_action" sequence="1" groups="group_kc_manager"/>
+</odoo>
