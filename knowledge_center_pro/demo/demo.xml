@@ -1,0 +1,3 @@
+<odoo>
+    <function model="kc.article" name="_kc_demo"/>
+</odoo>
